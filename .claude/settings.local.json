@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(perl -i -pe 's/xoztovars-cart/luxfurniture-cart/g' /Users/user/Downloads/xoz-market-main/src/stores/cartStore.ts)",
+      "Bash(sed -e '/const { userStore } = useAuth/d' -e '/const storeId = userStore/d' -e 's/, storeId]/]/' -e '/if \\(storeId\\)/d')",
+      "Bash(mv /tmp/financial_fixed.tsx /Users/user/Downloads/xoz-market-main/src/pages/admin/Financial.tsx)"
+    ]
+  }
+}

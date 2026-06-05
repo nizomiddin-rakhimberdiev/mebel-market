@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LuxFurniture — Natural/Eco Design System */
+
+@layer base {
+  :root {
+    /* Primary — Sage Green */
+    --primary: 96 20% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Background — Warm Cream */
+    --background: 38 35% 96%;
+    --foreground: 30 35% 12%;
+
+    /* Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 30 35% 12%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 35% 12%;
+
+    /* Secondary — Warm Beige */
+    --secondary: 32 25% 90%;
+    --secondary-foreground: 32 35% 25%;
+
+    /* Muted */
+    --muted: 38 20% 92%;
+    --muted-foreground: 30 15% 45%;
+
+    /* Accent — Caramel/Walnut */
+    --accent: 32 42% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border & Input */
+    --border: 38 18% 84%;
+    --input: 38 18% 84%;
+    --ring: 96 20% 40%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar */
+    --sidebar-background: 38 25% 98%;
+    --sidebar-foreground: 30 35% 20%;
+    --sidebar-primary: 96 20% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 38 20% 93%;
+    --sidebar-accent-foreground: 30 35% 20%;
+    --sidebar-border: 38 18% 86%;
+    --sidebar-ring: 96 20% 40%;
+  }
+
+  .dark {
+    --primary: 96 18% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --background: 30 15% 8%;
+    --foreground: 38 20% 92%;
+
+    --card: 30 12% 11%;
+    --card-foreground: 38 20% 92%;
+
+    --popover: 30 12% 11%;
+    --popover-foreground: 38 20% 92%;
+
+    --secondary: 32 12% 18%;
+    --secondary-foreground: 38 20% 80%;
+
+    --muted: 30 10% 18%;
+    --muted-foreground: 38 12% 55%;
+
+    --accent: 32 38% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 10% 20%;
+    --input: 30 10% 20%;
+    --ring: 96 18% 52%;
+
+    --sidebar-background: 30 12% 9%;
+    --sidebar-foreground: 38 15% 80%;
+    --sidebar-primary: 96 18% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 30 10% 16%;
+    --sidebar-accent-foreground: 38 15% 80%;
+    --sidebar-border: 30 10% 18%;
+    --sidebar-ring: 96 18% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+  .line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .line-clamp-3 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+}
