@@ -8,7 +8,7 @@ create extension if not exists "uuid-ossp";
 -- USER ROLES (for admin access)
 -- =============================================
 create table if not exists user_roles (
-  id          uuid primary key default uuid_generate_v4(),
+  id          uuid primary key default gen_random_uuid(),
   user_id     uuid references auth.users(id) on delete cascade not null,
   role        text not null check (role in ('admin', 'store_owner')),
   created_at  timestamptz default now() not null,
@@ -29,7 +29,7 @@ create policy "Admin can manage roles" on user_roles
 -- STORE SETTINGS (single row)
 -- =============================================
 create table if not exists store_settings (
-  id                  uuid primary key default uuid_generate_v4(),
+  id                  uuid primary key default gen_random_uuid(),
   name                text not null default 'LuxFurniture',
   description         text,
   logo_url            text,
@@ -66,7 +66,7 @@ insert into store_settings (name, city) values ('LuxFurniture', 'Toshkent')
 -- CATEGORIES
 -- =============================================
 create table if not exists categories (
-  id          uuid primary key default uuid_generate_v4(),
+  id          uuid primary key default gen_random_uuid(),
   name        text not null,
   slug        text not null unique,
   image_url   text,
@@ -99,7 +99,7 @@ on conflict (slug) do nothing;
 -- PRODUCTS
 -- =============================================
 create table if not exists products (
-  id              uuid primary key default uuid_generate_v4(),
+  id              uuid primary key default gen_random_uuid(),
   category_id     uuid references categories(id) on delete set null,
   name            text not null,
   slug            text not null unique,
@@ -129,7 +129,7 @@ create policy "Admin can manage products" on products
 -- PRODUCT IMAGES
 -- =============================================
 create table if not exists product_images (
-  id          uuid primary key default uuid_generate_v4(),
+  id          uuid primary key default gen_random_uuid(),
   product_id  uuid references products(id) on delete cascade not null,
   image_url   text not null,
   is_main     boolean not null default false,
@@ -151,7 +151,7 @@ create policy "Admin can manage product images" on product_images
 -- PRODUCT VARIANTS
 -- =============================================
 create table if not exists product_variants (
-  id              uuid primary key default uuid_generate_v4(),
+  id              uuid primary key default gen_random_uuid(),
   product_id      uuid references products(id) on delete cascade not null,
   name            text not null,
   value           text not null default '',
@@ -175,7 +175,7 @@ create policy "Admin can manage variants" on product_variants
 -- ORDERS
 -- =============================================
 create table if not exists orders (
-  id                    uuid primary key default uuid_generate_v4(),
+  id                    uuid primary key default gen_random_uuid(),
   order_number          text not null unique,
   customer_name         text not null,
   customer_phone        text not null,
@@ -209,7 +209,7 @@ create policy "Admin can manage orders" on orders
 -- ORDER ITEMS
 -- =============================================
 create table if not exists order_items (
-  id                    uuid primary key default uuid_generate_v4(),
+  id                    uuid primary key default gen_random_uuid(),
   order_id              uuid references orders(id) on delete cascade not null,
   product_id            uuid references products(id) on delete set null,
   variant_id            uuid references product_variants(id) on delete set null,
