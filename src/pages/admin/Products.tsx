@@ -59,7 +59,7 @@ export default function AdminProducts() {
         old_price: data.old_price ? Number(data.old_price) : null,
         stock_qty: Number(data.stock_qty),
         min_order_qty: Number(data.min_order_qty),
-        category_id: data.category_id || null,
+        category_id: (data.category_id && data.category_id !== 'none') ? data.category_id : null,
         is_active: data.is_active,
         is_featured: data.is_featured,
       };
@@ -233,7 +233,7 @@ export default function AdminProducts() {
                 <Select value={form.category_id} onValueChange={v => setForm(f => ({ ...f, category_id: v }))}>
                   <SelectTrigger className="font-body"><SelectValue placeholder="Tanlang" /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="" className="font-body">Kategoriyasiz</SelectItem>
+                    <SelectItem value="none" className="font-body">Kategoriyasiz</SelectItem>
                     {categories?.map(c => <SelectItem key={c.id} value={c.id} className="font-body">{c.name}</SelectItem>)}
                   </SelectContent>
                 </Select>
